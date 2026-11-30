@@ -39,12 +39,7 @@
   }
   .lang button[aria-pressed="true"] { color: var(--red); background: var(--red-tint); }
   .lang button:hover { color: var(--red); }
-  .myreq {
-    background: #fff; border: 1.5px solid var(--line); border-radius: 64px;
-    padding: 8px 18px; font-size: 0.85rem; font-weight: 600;
-  }
-  .myreq:hover { border-color: var(--red); color: var(--red); }
-  .lang button:focus-visible, .myreq:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .lang button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
   /* ── Intro ── */
   /* Title and lead paragraph as on STnet article pages */
@@ -166,18 +161,6 @@
   .success { background: var(--green-bg); color: var(--green); border-radius: 12px; padding: 14px 20px; font-size: 0.95rem; margin-top: 16px; display: none; }
   .success.show { display: block; }
 
-  /* ── My requests ── */
-  .req-list { display: grid; gap: 10px; margin: 18px 0; }
-  .req { background: #fff; border-radius: 12px; }
-  .req summary { cursor: pointer; padding: 14px 18px; list-style: none; display: grid; gap: 2px; }
-  .req summary::-webkit-details-marker { display: none; }
-  .req[open] summary { border-bottom: 1px solid var(--line); }
-  .req-meta { font-size: 0.82rem; color: var(--muted); }
-  .req-title { font-weight: 600; word-break: break-word; }
-  .req-body { padding: 14px 18px; }
-  .req-body .summary { margin-bottom: 12px; padding: 0; }
-  .req-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { display: inline-block; background: var(--green-bg); color: var(--green); border-radius: 64px; padding: 1px 9px; font-size: 0.75rem; margin-left: 6px; }
 
   /* ── Navigation: pill buttons as on STnet ── */
   .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
@@ -276,7 +259,6 @@
     <img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE5LjY2IiB2aWV3Qm94PSIwIDAgMTQwIDE5LjY2Ij48ZGVmcz48c3R5bGU+IC5jbHMtMSB7IGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aCk7IH0gLmNscy0yIHsgZmlsbDogbm9uZTsgfSAuY2xzLTIsIC5jbHMtMywgLmNscy00LCAuY2xzLTUsIC5jbHMtNiwgLmNscy03LCAuY2xzLTggeyBzdHJva2Utd2lkdGg6IDBweDsgfSAuY2xzLTMgeyBmaWxsOiAjODUwNTJlOyB9IC5jbHMtNCB7IGZpbGw6ICNiNTAwMjQ7IH0gLmNscy01IHsgZmlsbDogI2RiMDAxYzsgfSAuY2xzLTYgeyBmaWxsOiAjZmZmOyB9IC5jbHMtNyB7IGZpbGw6ICNmZjQ3NzM7IH0gLmNscy04IHsgZmlsbDogI2ZmMGEwMDsgfSA8L3N0eWxlPjxjbGlwUGF0aCBpZD0iY2xpcHBhdGgiPjxyZWN0IGNsYXNzPSJjbHMtMiIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxOS42NiI+PC9yZWN0PjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsYXNzPSJjbHMtMSI+PGc+PHBhdGggY2xhc3M9ImNscy03IiBkPSJNNTMuNDUuMjdoLTEzLjYydjIuNThoMTMuNjJWLjI3WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTUzLjQ1LDExLjQ0aC0xMy42MnYyLjU4aDEzLjYydi0yLjU4WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTUzLjQ1LDUuODVoLTEzLjYydjIuNThoMTMuNjJ2LTIuNThaIj48L3BhdGg+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNNTMuNDUsOC40M2gtMTMuNjJ2My4wMWgxMy42MnYtMy4wMVoiPjwvcGF0aD48cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik01My40NSwyLjg1aC0xMy42MnYzLjAxaDEzLjYydi0zLjAxWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJjbHMtNiIgZD0iTTUwLjg5LDUuODVoLTIuOTh2LTMuMDFoLTIuNTV2My4wMWgtMi45OHYyLjU4aDIuOTh2My4wMWgyLjU1di0zLjAxaDIuOTh2LTIuNThaIj48L3BhdGg+PHBhdGggY2xhc3M9ImNscy01IiBkPSJNNTUuMiwxNi44NGw3LTguNDFoLTYuNTJ2LTIuNThoMTAuNDV2MS45NmwtNy4zNCw4Ljg5aDcuNjF2Mi41OGgtMTEuMnYtMi40NFoiPjwvcGF0aD48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik02Ni45OSwxMi41N2MwLTQuMjcsMi42OS03LjA5LDYuODktNy4wOSw0LjY4LDAsNy4xLDMuODQsNS44LDguMjRoLTkuNDJjLjM1LDIuMDcsMS41NywzLjI1LDMuNTksMy4yNSwxLjM4LDAsMi4yOS0uNTQsMi44NS0xLjRoMy40MWMtLjksMi4zNi0yLjk4LDQuMDgtNi4zLDQuMDgtNC4xNSwwLTYuODEtMi44Mi02LjgxLTcuMDlaTTc2LjgsMTEuNDRjLjI3LTIuMDQtLjgyLTMuMzgtMi45OC0zLjM4cy0zLjI3LDEuMjEtMy41NiwzLjM4aDYuNTRaIj48L3BhdGg+PHBhdGggY2xhc3M9ImNscy01IiBkPSJNODcuNDQsOC4xOWMtMS41MiwwLTIuNDUsMS44LTIuNDUsNC41MXY2LjU4aC0zLjAzVjUuODVoMy4wM3YyLjI4Yy43Mi0xLjY2LDEuOTktMi42NiwzLjY0LTIuNjYsMy41NiwwLDQuMDQsMy43MSwzLjM1LDUuOTZoLTMuMTljLjU5LTEuNjYuMjQtMy4yNS0xLjM2LTMuMjVaIj48L3BhdGg+PHBhdGggY2xhc3M9ImNscy01IiBkPSJNOTMuODIuNDhoMy4wM3YxOC44aC0zLjAzVi40OFoiPjwvcGF0aD48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0xMDguMDMsMTYuOTVjLS45OCwxLjcyLTIuNjEsMi43MS00Ljc5LDIuNzEtMi44MiwwLTQuNTctMS44My00LjU3LTQuMTYsMC0yLjcxLDIuMzQtNC40Myw2LjA5LTQuNDMsMS4wNCwwLDIuMS4xMywzLjAzLjM1LS4wNS0xLjkxLS44LTMuMjgtMi44NS0zLjI4LTEuNiwwLTIuMjkuODEtMi40NSwxLjY0aC0zLjExYy4wMy0yLjQ0LDIuMTMtNC4zLDUuNTktNC4zLDMuODgsMCw1Ljg1LDIuNDQsNS44NSw2LjE4djcuNjNoLTIuNzl2LTIuMzRaTTEwMy44NSwxNy4yMWMyLjAyLDAsMy42NC0xLjM0LDQuMS0zLjQ2LS44OC0uMy0xLjk3LS40Ni0yLjk1LS40Ni0yLjE4LDAtMy4yNS44OS0zLjI1LDIuMTIsMCwxLjA3LjgsMS44LDIuMSwxLjhaIj48L3BhdGg+PHBhdGggY2xhc3M9ImNscy01IiBkPSJNMTEzLjA4LDUuODVoMy4wM3YyLjQ3Yy44OC0xLjc3LDIuNS0yLjg1LDQuNTItMi44NSw0LjI4LDAsNC4yOCw0LjI3LDQuMjgsNi4yOHY3LjUyaC0zLjAzdi03LjQ0YzAtMS41MywwLTMuNzEtMi4zNC0zLjcxLTIuMDIsMC0zLjQzLDEuODMtMy40Myw0LjU3djYuNThoLTMuMDNWNS44NWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTEyNi40MywxMi41N2MwLTQuMjQsMi40Ny03LjA5LDYuMDEtNy4wOSwxLjk0LDAsMy41MS44Niw0LjUyLDIuMzZWLjQ4aDMuMDN2MTguOGgtMy4wM3YtMS45OWMtMS4wMSwxLjUtMi41OCwyLjM2LTQuNTIsMi4zNi0zLjUxLDAtNi4wMS0yLjgyLTYuMDEtNy4wOVpNMTM3LjEsMTIuNTdjMC0yLjY2LTEuNDktNC40LTMuNzItNC40cy0zLjc1LDEuNzUtMy43NSw0LjQsMS40OSw0LjQsMy43NSw0LjQsMy43Mi0xLjc1LDMuNzItNC40WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTS4wMSwxNC40N2gyLjkzYy0uMTksMS42NiwxLjA0LDIuNzEsMy4xMSwyLjcxLDEuNjIsMCwyLjcxLS42NCwyLjcxLTEuNjFDOC43NiwxMi44OS4yLDE0LjgyLjIsOS44LjIsNy4xMiwyLjY3LDUuNDgsNS44OSw1LjQ4YzMuNTYsMCw2LjE0LDIuMDEsNS41OSw1LjA1aC0yLjk1Yy4zNy0xLjUzLS44Mi0yLjU4LTIuNjYtMi41OC0xLjU0LDAtMi41NS43LTIuNTUsMS42NiwwLDIuNzEsOC41OS42NCw4LjU5LDUuNzUsMCwyLjcxLTIuNDIsNC4zLTUuODgsNC4zLTMuNzUsMC02LjIyLTEuOTMtNi4wMS01LjE4WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTEyLjA2LDUuODVoMy4yMmwyLjc5LDEwLjI5LDIuNzktMTAuMjloMy4yMmwyLjcxLDEwLjE1LDIuODctMTAuMTVoMy4xN2wtNC4xNSwxMy40M2gtMy41NGwtMi43MS05LjQzLTIuNjYsOS40M2gtMy41NmwtNC4xNS0xMy40M1oiPjwvcGF0aD48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0zMy44NSwxLjk2YzAtMS4xLjg1LTEuOTYsMS45NC0xLjk2czEuOTQuODYsMS45NCwxLjk2LS44NSwxLjk2LTEuOTQsMS45Ni0xLjk0LS44Ni0xLjk0LTEuOTZaTTM0LjI1LDUuODVoMy4wM3YxMy40M2gtMy4wM1Y1Ljg1WiI+PC9wYXRoPjwvZz48L2c+PC9zdmc+IA==" alt="Switzerland" />
     <div class="topbar">
       <div class="lang" id="langSwitch" role="group" aria-label="Sprache / Language / Langue"></div>
-      <button type="button" class="myreq" id="myReqBtn"></button>
     </div>
   </div>
 </header>
@@ -407,20 +389,10 @@ const UI = {
   copied:      { de: `Text kopiert. Fügen Sie ihn in eine neue E-Mail an ${MAILBOX} ein.`, en: `Text copied. Paste it into a new email to ${MAILBOX}.`, fr: `Texte copié. Collez-le dans un nouvel e-mail à ${MAILBOX}.` },
   copyFail:    { de: 'Kopieren nicht möglich. Bitte markieren Sie den Text oben manuell.', en: 'Copying isn’t possible. Please select the text above manually.', fr: 'Copie impossible. Veuillez sélectionner le texte ci-dessus manuellement.' },
   mailOpened:  { de: 'Ihr Mailprogramm sollte sich jetzt öffnen. Bitte Dateien anhängen und die E-Mail absenden. Öffnet sich nichts, nutzen Sie «Text kopieren».', en: 'Your mail program should open now. Attach any files and send the email. If nothing opens, use “Copy text”.', fr: 'Votre messagerie devrait s’ouvrir. Joignez vos fichiers et envoyez l’e-mail. Si rien ne s’ouvre, utilisez « Copier le texte ».' },
-  savedAs:     { de: 'Ihre Anfrage ist unter «Meine Anfragen» gespeichert.', en: 'Your request is saved under “My requests”.', fr: 'Votre demande est enregistrée sous « Mes demandes ».' },
+  remove:      { de: 'Entfernen', en: 'Remove', fr: 'Supprimer' },
   newRequest:  { de: 'Neue Anfrage', en: 'New request', fr: 'Nouvelle demande' },
   restored:    { de: 'Ihr Entwurf wurde wiederhergestellt.', en: 'Your draft has been restored.', fr: 'Votre brouillon a été restauré.' },
   startOver:   { de: 'Neu beginnen', en: 'Start over', fr: 'Recommencer' },
-  myRequests:  { de: 'Meine Anfragen', en: 'My requests', fr: 'Mes demandes' },
-  histIntro:   { de: 'Anfragen, die Sie in diesem Browser erstellt haben. Sie sind nur auf diesem Gerät gespeichert. Ob eine E-Mail tatsächlich gesendet wurde, sehen Sie in Ihrem Mailprogramm.', en: 'Requests you created in this browser. They are stored on this device only. Check your mail program to see whether an email was actually sent.', fr: 'Demandes créées dans ce navigateur. Elles sont enregistrées uniquement sur cet appareil. Vérifiez dans votre messagerie si l’e-mail a bien été envoyé.' },
-  histEmpty:   { de: 'Noch keine Anfragen.', en: 'No requests yet.', fr: 'Aucune demande pour l’instant.' },
-  reopen:      { de: 'E-Mail erneut öffnen', en: 'Open email again', fr: 'Rouvrir l’e-mail' },
-  remove:      { de: 'Entfernen', en: 'Remove', fr: 'Supprimer' },
-  clearAll:    { de: 'Verlauf löschen', en: 'Clear history', fr: 'Effacer l’historique' },
-  confirmClear:{ de: 'Alle gespeicherten Anfragen in diesem Browser löschen?', en: 'Delete all saved requests in this browser?', fr: 'Supprimer toutes les demandes enregistrées dans ce navigateur ?' },
-  toForm:      { de: '← Zum Formular', en: '← Back to the form', fr: '← Retour au formulaire' },
-  stMail:      { de: 'E-Mail geöffnet', en: 'Email opened', fr: 'E-mail ouvert' },
-  stCopy:      { de: 'Text kopiert', en: 'Text copied', fr: 'Texte copié' },
 };
 
 // ── Page types shared by "change" and "new" ──
@@ -1266,15 +1238,8 @@ function initialLang() {
   return [param, stored, browser].find(l => l && LANGS[l]) || 'de';
 }
 
-// Internal ID for «Meine Anfragen» only; not shown to anyone.
-function newReference() {
-  const d = new Date();
-  const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-  return `AW-${ymd}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-}
-
 // ── State ──
-const freshState = () => ({ view: 'form', answers: { ...load(STORE.contact, {}) }, history: [], current: 'start', end: null, escapedFrom: null, banner: null, restored: false, sent: false });
+const freshState = () => ({ answers: { ...load(STORE.contact, {}) }, history: [], current: 'start', end: null, escapedFrom: null, banner: null, restored: false, sent: false });
 let state = freshState();
 const $form = document.getElementById('step');
 const $bar = document.getElementById('progressBar');
@@ -1321,9 +1286,9 @@ function startOver() {
   render();
 }
 
-// Clears everything stored in this browser (draft, contact, history) and returns to the start.
+// Clears everything stored in this browser (draft, contact) and returns to the start.
 function resetAll() {
-  [STORE.draft, STORE.contact, STORE.sent].forEach(key => save(key, null));
+  [STORE.draft, STORE.contact].forEach(key => save(key, null));
   state = freshState();
   render();
 }
@@ -1332,7 +1297,6 @@ function resetAll() {
 function routeStart(info = null) {
   const { result, url, text, pageId } = detect(state.answers.input, info);
   clearChoices();
-  delete state.answers.ref;
   state.answers.url = url;
   state.answers.text = text;
   if (pageId) { state.answers.pageId = pageId; state.answers.pageIdFor = url; }
@@ -1391,16 +1355,14 @@ function renderChrome() {
     · <button type="button" class="text-btn" id="resetAll">${tr(UI.resetAll)}</button>`;
   document.getElementById('langSwitch').innerHTML = Object.entries(LANGS)
     .map(([code, label]) => `<button type="button" data-lang="${code}" aria-pressed="${code === lang}" lang="${code}" title="${LANG_NAMES[code]}">${label}</button>`).join('');
-  const count = load(STORE.sent, []).length;
-  document.getElementById('myReqBtn').textContent = state.view === 'history' ? tr(UI.toForm) : `${tr(UI.myRequests)}${count ? ` (${count})` : ''}`;
   $bar.parentElement.setAttribute('aria-label', tr(UI.progress));
 }
 
 function render({ focus = true } = {}) {
   renderChrome();
-  $form.innerHTML = state.view === 'history' ? historyHtml() : state.end ? endHtml() : stepHtml();
-  document.querySelector('.card').classList.toggle('is-start', state.view === 'form' && !state.end && state.current === 'start');
-  if (state.view === 'form') saveDraft();
+  $form.innerHTML = state.end ? endHtml() : stepHtml();
+  document.querySelector('.card').classList.toggle('is-start', !state.end && state.current === 'start');
+  saveDraft();
   if (focus) $form.querySelector('.step-title')?.focus();
 }
 
@@ -1483,7 +1445,6 @@ function stepHtml() {
       ${contactFields()}${navHtml()}`;
   }
   // review
-  a.ref = a.ref || newReference();
   const { subject, body } = buildEmail();
   const mailto = mailtoHref(subject, body);
   // Some mail programs (notably Outlook on Windows) cut off mailto links longer than ~2000 characters.
@@ -1981,35 +1942,7 @@ function expRows(l) {
 
 function sentMessage(how) {
   return `<p>${esc(tr(how === 'copy' ? UI.copied : UI.mailOpened))}</p>
-    <p style="margin-top:6px">${tr(UI.savedAs)}</p>
     <p style="margin-top:10px"><button type="button" class="btn btn-ghost btn-small" data-action="startover">${tr(UI.newRequest)}</button></p>`;
-}
-
-function historyHtml() {
-  setProgress(0);
-  const items = load(STORE.sent, []);
-  const fmt = iso => new Date(iso).toLocaleString(lang === 'en' ? 'en-GB' : lang + '-CH', { dateStyle: 'medium', timeStyle: 'short' });
-  return `<h2 class="step-title" tabindex="-1">${tr(UI.myRequests)}</h2>
-    <p class="step-desc">${tr(UI.histIntro)}</p>
-    ${items.length ? `<div class="req-list">${items.map(r => `
-      <details class="req">
-        <summary>
-          <span class="req-meta">${esc(fmt(r.date))}<span class="badge">${tr(r.status === 'copy' ? UI.stCopy : UI.stMail)}</span></span>
-          <span class="req-title">${esc(r.subject)}</span>
-        </summary>
-        <div class="req-body">
-          <dl class="summary">${r.rows.filter(x => x[2] !== 'email').map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          <div class="req-actions">
-            <a class="btn btn-primary btn-small" href="${esc(mailtoHref(r.subject, r.body))}">${tr(UI.reopen)}</a>
-            <button type="button" class="btn btn-ghost btn-small" data-action="hist-copy" data-ref="${esc(r.ref)}">${tr(UI.copy)}</button>
-            <button type="button" class="btn btn-ghost btn-small" data-action="hist-remove" data-ref="${esc(r.ref)}">${tr(UI.remove)}</button>
-          </div>
-        </div>
-      </details>`).join('')}</div>` : `<p class="detected">${tr(UI.histEmpty)}</p>`}
-    <div class="nav">
-      <button type="button" class="btn btn-ghost" data-action="to-form">${tr(UI.toForm)}</button>
-      ${items.length ? `<div class="nav-right"><button type="button" class="btn btn-ghost" data-action="hist-clear">${tr(UI.clearAll)}</button></div>` : ''}
-    </div>`;
 }
 
 function setProgress(pct) {
@@ -2047,11 +1980,8 @@ function buildEmail() {
 
 const mailtoHref = (subject, body) => `mailto:${MAILBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-// Adds or updates the request in "My requests" (same reference = same request).
-function remember(status) {
-  const { subject, body } = buildEmail();
-  const entry = { ref: state.answers.ref, date: new Date().toISOString(), status, subject, body, rows: summaryRows(lang) };
-  save(STORE.sent, [entry, ...load(STORE.sent, []).filter(r => r.ref !== entry.ref)]);
+// Remembers the contact details for the next request.
+function remember() {
   const contact = Object.fromEntries(['email', 'org', 'xName', 'xAddress', 'xPhone', 'xWebsite']
     .filter(k => state.answers[k]).map(k => [k, state.answers[k]]));
   save(STORE.contact, { ...load(STORE.contact, {}), ...contact });
@@ -2132,7 +2062,7 @@ $form.addEventListener('submit', async e => {
 
 // Typed text goes into the draft as the partner types.
 $form.addEventListener('input', e => {
-  if (state.view === 'form' && e.target.name && e.target.type !== 'radio') {
+  if (e.target.name && e.target.type !== 'radio') {
     state.answers[e.target.name] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     updateFieldMeta(e.target);
     saveDraft();
@@ -2195,25 +2125,12 @@ $form.addEventListener('click', async e => {
         return;
       }
     }
-    remember(action);
+    remember();
     state.sent = action;
     save(STORE.draft, null);
     success.innerHTML = sentMessage(action);
     success.classList.add('show');
     renderChrome();
-  }
-  if (action === 'to-form') { state.view = 'form'; render(); }
-  if (action === 'hist-copy') {
-    const r = load(STORE.sent, []).find(x => x.ref === el.dataset.ref);
-    if (r && await copyText(`An: ${MAILBOX}\nBetreff: ${r.subject}\n\n${r.body}`)) el.textContent = tr(UI.stCopy) + ' ✓';
-  }
-  if (action === 'hist-remove') {
-    save(STORE.sent, load(STORE.sent, []).filter(x => x.ref !== el.dataset.ref));
-    render({ focus: false });
-  }
-  if (action === 'hist-clear' && confirm(tr(UI.confirmClear))) {
-    save(STORE.sent, null);
-    render();
   }
 });
 
@@ -2225,11 +2142,6 @@ document.getElementById('langSwitch').addEventListener('click', e => {
   render({ focus: false });
 });
 
-document.getElementById('myReqBtn').addEventListener('click', () => {
-  state.view = state.view === 'history' ? 'form' : 'history';
-  render();
-});
-
 document.getElementById('footer').addEventListener('click', e => {
   if (e.target.id === 'resetAll') resetAll();
 });
@@ -2237,6 +2149,8 @@ document.getElementById('footer').addEventListener('click', e => {
 // ── Start ──
 // Opened from the bookmark (?url=…&pageid=…): start a new request for that page.
 // Otherwise restore an unfinished request if there is one.
+// «Meine Anfragen» was removed; clear requests saved by earlier versions.
+save(STORE.sent, null);
 lang = initialLang();
 const params = new URLSearchParams(location.search);
 const draft = load(STORE.draft, null);
