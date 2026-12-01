@@ -553,7 +553,7 @@ const STEPS = {
       { id: 'bath',  label: { de: 'Badewetter', en: 'Bathing weather', fr: 'Météo baignade' } },
       { id: 'meet',  label: { de: 'Meeting', en: 'Meeting', fr: 'Meeting' } },
       { id: 'misc',  label: { de: 'Andere', en: 'Other', fr: 'Autre' } },
-    ].map(o => ({ ...o, next: o.id === 'addr' ? 'dn_addr' : o.id === 'wispo' ? 'dn_wispo' : o.id === 'bath' ? { end: 'bath' } : o.id === 'poi' ? { end: 'poi' } : 'question' })),
+    ].map(o => ({ ...o, next: o.id === 'addr' ? 'dn_addr' : o.id === 'wispo' ? 'dn_wispo' : o.id === 'bath' ? { end: 'bath' } : o.id === 'poi' ? { end: 'poi' } : o.id === 'event' ? { end: 'dn_event' } : 'question' })),
   },
   // «Adressen / Diverses»: the two common tasks have a self-service answer.
   dn_addr: {
@@ -754,6 +754,14 @@ const ENDS = {
     title: { de: 'SchweizMobil-Routen lassen sich über die Schnittstelle aktualisieren.', en: 'SwitzerlandMobility routes can be updated via the interface.', fr: 'Les itinéraires SuisseMobile peuvent être mis à jour via l’interface.' },
     text: [{ de: 'Ob das für Ihre Station geht, hängt davon ab, ob Ihr Importpartner über die neue Schnittstelle liefert. Fragen Sie am besten direkt dort nach.', en: 'Whether this works for your station depends on whether your import partner delivers via the new interface. Best ask them directly.', fr: 'Cela dépend de la livraison de votre partenaire d’import via la nouvelle interface. Renseignez-vous directement auprès de lui.' }],
     links: [L_WISPO_MANUAL, L_WISPO_FAQ],
+  },
+  // The event calendar in the Datanetwork is Guidle's iframe, so Guidle answers the questions.
+  dn_event: {
+    title: { de: 'Fragen zum Veranstaltungskalender beantwortet Guidle.', en: 'Guidle answers questions about the event calendar.', fr: 'Guidle répond aux questions sur le calendrier des manifestations.' },
+    text: [
+      { html: true, de: 'Der Veranstaltungskalender im Datanetwork ist ein iFrame von Guidle. Für weitere Informationen wenden Sie sich bitte direkt an den Guidle-Support unter <a href="mailto:support@guidle.com">support@guidle.com</a>.', en: 'The event calendar in the Datanetwork is an iframe from Guidle. For more information, please contact Guidle support directly at <a href="mailto:support@guidle.com">support@guidle.com</a>.', fr: 'Le calendrier des manifestations du Datanetwork est un iframe de Guidle. Pour plus d’informations, veuillez contacter directement le support de Guidle à <a href="mailto:support@guidle.com">support@guidle.com</a>.' },
+    ],
+    links: [],
   },
   // Discontinued (STnet notice of 3 June 2026), so no request.
   bath: {
@@ -1234,8 +1242,8 @@ function save(key, value) {
 function initialLang() {
   const param = new URLSearchParams(location.search).get('lang');
   const stored = load(STORE.lang, null);
-  const browser = (navigator.language || '').slice(0, 2);
-  return [param, stored, browser].find(l => l && LANGS[l]) || 'de';
+  // German by default; only the link (?lang=) or the visitor's own earlier choice changes it.
+  return [param, stored].find(l => l && LANGS[l]) || 'de';
 }
 
 // ── State ──
